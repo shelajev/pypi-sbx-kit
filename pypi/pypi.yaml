@@ -1,0 +1,19 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: PyPI
+description: Check Python release metadata in sandbox Chromium.
+sourceUrl: https://github.com/shelajev/pypi-sbx-kit
+licenses: [Apache-2.0]
+version: "0.1.0"
+requires:
+  - chromium
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - pypi.org:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
